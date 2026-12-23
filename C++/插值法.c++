@@ -18,7 +18,7 @@ const ld F(ld x){
  * @brief 函数的导数
  * @return 所求函数的导数值
  */
-const ld deri_func(ld x){
+const ld deri_F(ld x){
     return c*d*std::cos(d*x)-e*f*std::sin(f*x);
 }
 /**
@@ -240,8 +240,8 @@ public:
     ld L(ld x) const{
         int k=int(n*(x-a)/(b-a));
         k=std::min(k,n-1);
-        ld mk=deri_func(X[k]);
-        ld mkp=deri_func(X[k+1]);
+        ld mk=deri_F(X[k]);
+        ld mkp=deri_F(X[k+1]);
         return Y[k]*alphaK(x,k)+Y[k+1]*alphaKp(x,k)
         +mk*betaK(x,k)+mkp*betaKp(x,k);
     }

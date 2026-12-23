@@ -148,6 +148,7 @@ public class Tuple implements Iterable<Object>,Cloneable,Comparable<Tuple> {
         return getClassOf(index).getSimpleName();
     }
     public Class<?>[] getClassArray(){
+        @SuppressWarnings("rawtypes")
         Class<?>[] type=new Class[length];
         for(int i=0;i<length;i++){
             type[i]=getClassOf(i);
